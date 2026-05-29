@@ -16,7 +16,8 @@ class ProductController extends Controller
 {
     public function __construct()
     {
-        auth()->login(User::query()->inRandomOrder()->whereIsAdmin(true)->first());
+      //  auth()->login(User::query()->inRandomOrder()->whereIsAdmin(true)->first());
+        $this->middleware('auth')->only(['store', 'update', 'AddReview', 'destroy']);
     }
     public function index()
     {
